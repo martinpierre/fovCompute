@@ -33,6 +33,7 @@ pip install -r requirements.txt
 ```
 
 ### Option 2: Using a virtual environment (recommended)
+
 ```bash
 # Create virtual environment
 python -m venv venv
@@ -54,6 +55,7 @@ streamlit run fovStreamCompute.py
 ```
 
 L'application lancera une interface web dans votre navigateur par défaut avec :
+
 - Des curseurs pour ajuster le FOV horizontal et vertical
 - Un curseur pour ajuster la hauteur de la caméra (Zcam)
 - Des listes déroulantes pour sélectionner la taille de l'humain et la distance de test
@@ -71,10 +73,12 @@ L'application lancera une interface web dans votre navigateur par défaut avec :
 ## Algorithme
 
 Le programme vérifie si l'humain est entièrement contenu dans le volume du FOV en comparant :
+
 1. Les limites horizontales de l'humain vs celles du FOV à la distance donnée
 2. Les limites verticales de l'humain vs celles du FOV à la distance donnée
 
 Les limites du FOV à distance X sont calculées comme :
+
 - Largeur horizontale = 2 × X × tan(FOV_h/2)
 - Hauteur verticale = 2 × X × tan(FOV_v/2)
 
@@ -83,5 +87,6 @@ Centré sur la position de la caméra (0, 0, Zcam).
 ## Versions disponibles
 
 Cette repository contient deux versions de l'application :
+
 - `fovCompute.py`: Version originale utilisant tkinter (interface desktop)
 - `fovStreamCompute.py`: Version Streamlit recommandée (interface web moderne)
